@@ -5,8 +5,9 @@ import allure
 import api
 import data
 
-@allure.feature("Test user api")
-class TestUserAPI:
+
+@allure.feature("Test sign up user api")
+class TestSignUpAPI:
 
     @allure.title("Register a user with correct data")
     def test_register_user_with_all_data(self):

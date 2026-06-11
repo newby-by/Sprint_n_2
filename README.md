@@ -65,7 +65,7 @@ pytest -vv
          }
       }
       ```
-   **DONE** `TestUserAPI.test_register_user_with_all_data`
+   **DONE** `TestSignUpAPI.test_register_user_with_all_data`
 
     - Повторная регистрация пользователя (используется email который уже есть в БД)
 
@@ -77,7 +77,7 @@ pytest -vv
          "message": "Почта уже используется"
       }
     ```
-   **DONE** `TestUserAPI.test_register_user_with_existent_user`
+   **DONE** `TestSignUpAPI.test_register_user_with_existent_user`
 
 
 2. Авторизация пользователя: 
