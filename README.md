@@ -46,11 +46,39 @@ pytest -vv
 
 1. Регистрация пользователя: 
 
+
+
    Тебе нужно проверить:
 
     - Успешная регистрация нового пользователя с уникальным email (генерировать новый email для каждого теста регистрации обязательно)
+      
+      **Ressponse** Status code is `201 Created`
+      ```json
+      {
+         "user": {
+            "id": 249,
+            "name": "User",
+            "email": "mindy94same76@gmail.ru"
+         },
+         "access_token": {
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQ5LCJlbWFpbCI6Im1pbmR5OTRzYW1lNzZAZ21haWwucnUiLCJuYW1lIjoiVXNlciIsImlhdCI6MTc4MTE5OTM3NiwiZXhwIjoxNzgxMjg1Nzc2fQ.oh_sey7VSzj0CuP7hbdUmvFRRLz_TOnjmcBuOWXZp5w"
+         }
+      }
+      ```
+   **DONE** `TestUserAPI.test_register_user_with_all_data`
 
     - Повторная регистрация пользователя (используется email который уже есть в БД)
+
+    **Response**: Status code is `400 Bad Request`
+    
+    ```json
+      {
+         "statusCode": 400,
+         "message": "Почта уже используется"
+      }
+    ```
+   **DONE** `TestUserAPI.test_register_user_with_existent_user`
+
 
 2. Авторизация пользователя: 
 
