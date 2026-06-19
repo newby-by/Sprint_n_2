@@ -45,39 +45,33 @@ pytest -vv
 ## Test cases
 
 1. Регистрация пользователя: 
-
-
-
    Тебе нужно проверить:
 
     - Успешная регистрация нового пользователя с уникальным email (генерировать новый email для каждого теста регистрации обязательно)
       
+      **Request** 
+      ```bash
+      curl -X POST -H "Content-Type: application/json" -d '{"email": "jeremyrogers112@example.net", "password": "r8L888eeIWPJm", "submitPassword": "r8L888eeIWPJm"}' https://qa-desk.education-services.ru/api/signup
+      ```
+
       **Ressponse** Status code is `201 Created`
       ```json
-      {
-         "user": {
-            "id": 249,
-            "name": "User",
-            "email": "mindy94same76@gmail.ru"
-         },
-         "access_token": {
-            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQ5LCJlbWFpbCI6Im1pbmR5OTRzYW1lNzZAZ21haWwucnUiLCJuYW1lIjoiVXNlciIsImlhdCI6MTc4MTE5OTM3NiwiZXhwIjoxNzgxMjg1Nzc2fQ.oh_sey7VSzj0CuP7hbdUmvFRRLz_TOnjmcBuOWXZp5w"
-         }
-      }
+      {"user":{"id":152,"name":"User","email":"jeremyrogers112@example.net"},"access_token":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTUyLCJlbWFpbCI6ImplcmVteXJvZ2VyczExMkBleGFtcGxlLm5ldCIsIm5hbWUiOiJVc2VyIiwiaWF0IjoxNzgxMjUzOTAwLCJleHAiOjE3ODEzNDAzMDB9.EAMtfNyxzpTsVMJNrJFMFtZ7I9IzP5yK04U70eGh02w"}}
       ```
-   **DONE** `TestSignUpAPI.test_register_user_with_all_data`
+   
+      **DONE** `TestSignUpAPI.test_register_user_with_all_data`
 
     - Повторная регистрация пользователя (используется email который уже есть в БД)
 
-    **Response**: Status code is `400 Bad Request`
-    
-    ```json
-      {
-         "statusCode": 400,
-         "message": "Почта уже используется"
-      }
-    ```
-   **DONE** `TestSignUpAPI.test_register_user_with_existent_user`
+      **Response**: Status code is `400 Bad Request`
+      ```json
+         {
+            "statusCode": 400,
+            "message": "Почта уже используется"
+         }
+      ```
+     
+     **DONE** `TestSignUpAPI.test_register_user_with_existent_user`
 
 
 2. Авторизация пользователя: 
@@ -86,17 +80,52 @@ pytest -vv
 
    - Успешная авторизация ранее зарегистрированного пользователя
 
+   ```bash
+   curl -X POST -H "Content-Type: application/json" -d '{"email": "ebrown@example.net", "password": "1pYZJtmQSnfX8"}' https://qa-desk.education-services.ru/api/signin
+
+   ```
+
+
+   **DONE** `TestSignInAPI.test_sign_in_registered_user_with_expected_data`
+
+   **Reponse** Status code is `201 Created`
+   ```json
+   {"user":{"id":147,"name":"User","email":"jeremyrogers@example.net","avatar":null,"admin":false},"token":{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTQ3LCJlbWFpbCI6ImplcmVteXJvZ2Vyc0BleGFtcGxlLm5ldCIsIm5hbWUiOiJVc2VyIiwiaWF0IjoxNzgxMjUzNzU2LCJleHAiOjE3ODEzNDAxNTZ9.0DEYsGOImSEk1d2dSrxnW4ni5lVGCcJkBgSFAx9pw8o"}}
+   ```
+
 3. Создание объявления
 
    Тебе нужно проверить: 
         
    - Успешное создание объявления в любой категории
+   
+   **Reponse** Status code is `201 Created`
+   ```json
+   {
+    "id": 57,
+    "name": "Advs",
+    "category": "Хобби",
+    "condition": "Новый",
+    "city": "Москва",
+    "description": "Some descriptions",
+    "price": 100500,
+    "img1": "https://qa-desk.education-services.ru/api/static/1781254264575-626345860-1.Ð§ÐµÑÐ½ÑÐ¹ÐºÐ¾ÑÑÑÑÐ±ÐºÐ¾Ð¹.jpg",
+    "img2": "https://qa-desk.education-services.ru/api/static/1781254264576-675566659-2.Ð¥Ð°ÑÐºÐ¸.jpg",
+    "owner": 113,
+    "updatedAt": "2026-06-12T08:51:04.603Z",
+    "createdAt": "2026-06-12T08:51:04.603Z",
+    "img3": null,
+    "isFavorite": null
+   }
+   ```
+   **DONE** `TestCreateListingAPI.test_create_listing_without_images`
 
 4. Редактирование объявления 
 
    Тебе нужно проверить:
 
    - Успешное редактирование любого поля объявления
+
 
    - Редактирование объявления, созданного не тем пользователем, под токеном которого производится редактирование
 
@@ -105,3 +134,10 @@ pytest -vv
    Тебе нужно проверить:
 
    - Успешное удаление объявления
+   
+   **Response** Status code is `200 OK`
+   
+   ```json
+    {"message":"Объявление удалено успешно"}
+   ```
+   **DONE** `TestDeleteListingAPI.test_delete_existent_listing`
