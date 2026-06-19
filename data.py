@@ -14,6 +14,7 @@ BASE_URL = "https://qa-desk.education-services.ru/api"
 SIGNUP_URL = BASE_URL + "/signup"
 SIGNIN_URL = BASE_URL + "/signin"
 CREATE_LISTING_URL = BASE_URL + "/create-listing"
+UPDATE_LISTING_URL = BASE_URL + "/update-offer"
 LISTING_URL = BASE_URL + "/profile/listings/1"
 DELETE_LISTING_URL = BASE_URL + "/listings"
 
@@ -46,13 +47,6 @@ class UserData:
         self.user["submitPassword"] = _password
         return self.user
     
-    @property
-    def ebrown(self):
-        return {
-            "email": "ebrown@example.net",
-            "password": "1pYZJtmQSnfX8"
-        }
-
     @staticmethod
     def login_data(registered_user):
         return {
@@ -198,6 +192,11 @@ class ErrorMessage:
     SUGNUP_WITH_EXISTENT_USER = {
         "statusCode": 400,
         "message": "Почта уже используется"
+    }
+    UPDATE_NOT_AUTHOR = {
+        "message": "Оффер не найден или у вас нет прав на его редактирование",
+        "error": "Unauthorized",
+        "statusCode": 401
     }
 
 

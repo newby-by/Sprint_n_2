@@ -1,7 +1,6 @@
 import allure
 import requests
 
-import data
 
 class ListingApi:
     def __int__(self):
@@ -13,7 +12,20 @@ class ListingApi:
             "Authorization": f"Bearer {token}"
         }
         
-        self._response =  requests.post(
+        self._response = requests.post(
+            url=url,
+            files=form_data,
+            headers=headers,
+        )
+        return self._response
+    
+    @allure.step("Update a listing with data {form_data}")
+    def update(self, *, url, form_data=None, token=None):
+        headers = {
+            "Authorization": f"Bearer {token}"
+        }
+        
+        self._response = requests.patch(
             url=url,
             files=form_data,
             headers=headers,

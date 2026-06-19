@@ -125,9 +125,12 @@ pytest -vv
    Тебе нужно проверить:
 
    - Успешное редактирование любого поля объявления
-
+   
+   **DONE** `TestUpdateListingAPI.test_update_listing_with_all_fields`
 
    - Редактирование объявления, созданного не тем пользователем, под токеном которого производится редактирование
+
+   **DONE** `TestUpdateListingAPI.test_update_listing_not_by_author`
 
 5. Удаление объявления 
 

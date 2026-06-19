@@ -14,6 +14,7 @@ def registred_user():
             url=data.SIGNUP_URL,
             payload=user_data
     )
+    
     return user_data
 
 
@@ -28,6 +29,23 @@ def token(signin_user_data):
             url=data.SIGNIN_URL,
             payload=signin_user_data
     )
+
+    return response.json()["token"]["access_token"]
+
+
+@pytest.fixture(scope="function")
+def token_not_author():
+    user_data = data.UserData().register_user
+    api.UserApi().register(
+            url=data.SIGNUP_URL,
+            payload=user_data
+    )
+
+    response = api.UserApi().signin(
+            url=data.SIGNIN_URL,
+            payload=data.UserData.login_data(user_data)
+    )
+
     return response.json()["token"]["access_token"]
 
 

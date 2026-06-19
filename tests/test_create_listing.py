@@ -40,5 +40,5 @@ class TestCreateListingAPI:
             and
             listing == api.ListingApi.listing_data(response)
         ), (
-            f'{response.text} \n{listing.listing_data_form}'
+            f'{response.text} \n{listing.listing_data_form_with_images}'
         )
