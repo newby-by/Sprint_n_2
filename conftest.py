@@ -14,7 +14,7 @@ def registred_user():
             url=data.SIGNUP_URL,
             payload=user_data
     )
-    
+
     return user_data
 
 
@@ -72,7 +72,7 @@ def the_first_listing(token_for_user_with_listings):
             url=data.LISTING_URL,
             token=token_for_user_with_listings
     )
-    return [l["id"] for l in response.json()["offers"]][0]
+    return [_["id"] for _ in response.json()["offers"]][0]
 
 
 @pytest.fixture(scope='session', autouse=True)

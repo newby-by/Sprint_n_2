@@ -33,7 +33,8 @@ class TestSignUpAPI:
 
         assert (
             response.status_code == HTTPStatus.BAD_REQUEST
-            and response.json() == data.ErrorMessage.SUGNUP_WITH_EXISTENT_USER 
+            and
+            response.json() == data.ErrorMessage.SUGNUP_WITH_EXISTENT_USER
         ), (
             f'{response.text}'
         )

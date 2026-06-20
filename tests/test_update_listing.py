@@ -11,7 +11,8 @@ class TestUpdateListingAPI:
 
     @allure.title("Update a listing with all fields")
     def test_update_listing_with_all_fields(
-        self, token_for_user_with_listings, the_first_listing):
+        self, token_for_user_with_listings, the_first_listing
+    ):
         listing = data.ListingFormData()
         response = api.ListingApi().update(
             url=data.UPDATE_LISTING_URL + f"/{the_first_listing}",
@@ -29,7 +30,8 @@ class TestUpdateListingAPI:
 
     @allure.title("Update a listing not by the author is not allowed")
     def test_update_listing_not_by_author(
-        self, token_not_author, the_first_listing):
+        self, token_not_author, the_first_listing
+    ):
         listing = data.ListingFormData()
         response = api.ListingApi().update(
             url=data.UPDATE_LISTING_URL + f"/{the_first_listing}",
@@ -44,4 +46,3 @@ class TestUpdateListingAPI:
         ), (
             f'{response.text} \n{listing.listing_data_form_with_images}'
         )
-        

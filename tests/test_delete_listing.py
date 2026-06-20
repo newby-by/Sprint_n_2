@@ -10,7 +10,9 @@ import data
 class TestDeleteListingAPI:
 
     @allure.title("Delete a existent listing")
-    def test_delete_existent_listing(self, token_for_user_with_listings, the_first_listing):
+    def test_delete_existent_listing(
+        self, token_for_user_with_listings, the_first_listing
+    ):
         response = api.ListingApi().delete(
             url=data.DELETE_LISTING_URL + f"/{the_first_listing}",
             token=token_for_user_with_listings

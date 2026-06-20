@@ -28,17 +28,17 @@ class UserData:
     @property
     def email(self):
         return self.faker.email()
-    
+
     @property
     def password(self):
         return self.faker.password(
             length=13,
             special_chars=False,
-            digits=True, 
+            digits=True,
             upper_case=True,
             lower_case=True
         )
-    
+
     @property
     def register_user(self):
         _password = self.password
@@ -46,14 +46,14 @@ class UserData:
         self.user["password"] = _password
         self.user["submitPassword"] = _password
         return self.user
-    
+
     @staticmethod
     def login_data(registered_user):
         return {
             "email": registered_user["email"],
             "password": registered_user["password"],
         }
-    
+
 
 class ListingFormData:
 
@@ -112,11 +112,11 @@ class ListingFormData:
     @property
     def description(self):
         return self.faker.sentence()
-    
+
     @property
     def price(self):
         return self.faker.random_int(min=1, max=1000)
-    
+
     @property
     def listing_data_form(self):
         self.form_data = (
@@ -149,7 +149,7 @@ class ListingFormData:
                         "image/jpeg")),
         )
         return self.form_data
-    
+
     @property
     def listing_data(self):
         self.data = {
@@ -161,7 +161,7 @@ class ListingFormData:
             "price": self.form_data[5][1][1],
         }
         return self.data
-    
+
     @property
     def listing_data_with_images(self):
         self.data = {
@@ -174,7 +174,7 @@ class ListingFormData:
             "images": [img[0] for img in self.form_data[6:]]
         }
         return self.data
-    
+
     def __eq__(self, value):
         if "images" in value:
             for key in self.fields[:-1]:
@@ -184,7 +184,7 @@ class ListingFormData:
                 if img not in "".join(value):
                     return False
             return True
-            
+
         return all(map(lambda e1, e2: e1 == e2, zip(self.data, value)))
 
 
@@ -201,4 +201,4 @@ class ErrorMessage:
 
 
 class Message:
-    DELETE_LISTING_200 = {"message":"Объявление удалено успешно"}
+    DELETE_LISTING_200 = {"message": "Объявление удалено успешно"}

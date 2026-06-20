@@ -10,7 +10,9 @@ import data
 class TestSignInAPI:
 
     @allure.title("Sign in a registered user with correct data")
-    def test_sign_in_registered_user_with_expected_data(self, signin_user_data):
+    def test_sign_in_registered_user_with_expected_data(
+        self, signin_user_data
+    ):
         response = api.UserApi().signin(
             url=data.SIGNIN_URL,
             payload=signin_user_data
