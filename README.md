@@ -131,6 +131,9 @@ pytest -vv
    - Редактирование объявления, созданного не тем пользователем, под токеном которого производится редактирование
 
    **DONE** `TestUpdateListingAPI.test_update_listing_not_by_author`
+   ```json
+   {"message":"Оффер не найден или у вас нет прав на его редактирование","error":"Unauthorized","statusCode":401}
+   ```
 
 5. Удаление объявления 
 
